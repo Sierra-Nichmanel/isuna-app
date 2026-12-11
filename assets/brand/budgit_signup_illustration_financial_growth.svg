@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <!-- BUDGIT Signup Supporting Illustration: Abstract Financial Growth & Intentional Allocation (Transparent Background) -->
+  <!-- Subtle architectural grid lines -->
+  <line x1="36" y1="164" x2="284" y2="164" stroke="#293A32" stroke-width="1.5" stroke-opacity="0.35" stroke-linecap="round" />
+  <line x1="60" y1="126" x2="260" y2="126" stroke="#293A32" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="4 4" />
+  <line x1="60" y1="88" x2="260" y2="88" stroke="#293A32" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="4 4" />
+
+  <!-- Subtle backdrop halo -->
+  <circle cx="176" cy="96" r="68" fill="#159B76" fill-opacity="0.08" />
+
+  <!-- Ascending allocation pillars (echoing rounded-top/capsule mark language) -->
+  <!-- Pillar 1: Foundation -->
+  <path d="M74 128C74 121.373 79.3726 116 86 116H94C100.627 116 106 121.373 106 128V164H74V128Z" fill="#293A32" fill-opacity="0.55" />
+  <rect x="80" y="124" width="20" height="5" rx="2.5" fill="#A0AEA5" fill-opacity="0.5" />
+
+  <!-- Pillar 2: Balanced Budget -->
+  <path d="M126 96C126 89.3726 131.373 84 138 84H146C152.627 84 158 89.3726 158 96V164H126V96Z" fill="#159B76" fill-opacity="0.85" />
+  <rect x="132" y="92" width="20" height="5" rx="2.5" fill="#F2F6F3" fill-opacity="0.55" />
+
+  <!-- Pillar 3: Intentional Growth -->
+  <path d="M178 62C178 55.3726 183.373 50 190 50H198C204.627 50 210 55.3726 210 62V164H178V62Z" fill="#35BD91" />
+  <rect x="184" y="58" width="20" height="5" rx="2.5" fill="#F2F6F3" fill-opacity="0.75" />
+
+  <!-- Pillar 4: Future Horizon (outlined projection) -->
+  <path d="M230 42C230 35.3726 235.373 30 242 30H250C256.627 30 262 35.3726 262 42V164H230V42Z" stroke="#35BD91" stroke-width="1.5" stroke-opacity="0.5" fill="#35BD91" fill-opacity="0.1" />
+
+  <!-- Smooth upward progress arc & milestone nodes -->
+  <path d="M90 102C122 92 152 68 194 38C214 24 234 20 246 18" stroke="#35BD91" stroke-width="2" stroke-linecap="round" />
+  <circle cx="90" cy="102" r="4" fill="#159B76" stroke="#F2F6F3" stroke-width="1.5" />
+  <circle cx="142" cy="73" r="4" fill="#159B76" stroke="#F2F6F3" stroke-width="1.5" />
+  <circle cx="194" cy="38" r="5" fill="#35BD91" stroke="#F2F6F3" stroke-width="1.5" />
+  <circle cx="246" cy="18" r="3.5" fill="#35BD91" fill-opacity="0.6" />
+</svg>

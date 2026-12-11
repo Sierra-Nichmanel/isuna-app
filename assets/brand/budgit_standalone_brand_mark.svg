@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <!-- BUDGIT Standalone Brand Mark (Transparent Background) -->
+  <!-- Left structural spine -->
+  <rect x="8" y="8" width="18" height="64" rx="5" fill="#159B76" />
+  <!-- Top allocation bar (planned / savings) -->
+  <path d="M32 12C32 9.79086 33.7909 8 36 8H52C59.732 8 66 14.268 66 22C66 29.732 59.732 36 52 36H36C33.7909 36 32 34.2091 32 32V12Z" fill="#35BD91" />
+  <!-- Bottom allocation bar (intentional spending / progress) -->
+  <path d="M32 48C32 45.7909 33.7909 44 36 44H58C65.732 44 72 50.268 72 58C72 65.732 65.732 72 58 72H36C33.7909 72 32 70.2091 32 68V48Z" fill="#159B76" />
+</svg>
