@@ -1,68 +1,70 @@
-import React, { useCallback, useMemo, useState } from "react";
+import { useFocusEffect } from "expo-router";
+import { useTourTarget } from "guideway";
 import {
-  View,
-  Text,
-  ScrollView,
-  StyleSheet,
-  Pressable,
-  Modal,
-  TextInput,
-  Alert,
-  StatusBar,
-  ActivityIndicator,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import {
+  AlertCircle,
+  Archive,
+  CalendarDays,
+  CarFront,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Plus,
-  Utensils,
-  CarFront,
-  House,
-  HeartPulse,
-  ShoppingBag,
-  GraduationCap,
-  Coffee,
-  PiggyBank,
-  X,
-  Wallet,
-  CalendarDays,
-  Zap,
-  Sparkles,
   Clapperboard,
-  Users,
+  Coffee,
   CreditCard,
-  HandHeart,
   Ellipsis,
+  GraduationCap,
+  HandHeart,
+  HeartPulse,
+  House,
   Pencil,
-  Archive,
+  PiggyBank,
+  Plus,
   RotateCcw,
+  ShoppingBag,
+  Sparkles,
   Tag,
   TrendingUp,
-  AlertCircle,
-  CheckCircle2,
+  Users,
+  Utensils,
+  Wallet,
+  X,
+  Zap,
 } from "lucide-react-native";
-import { useFocusEffect } from "expo-router";
+import React, { useCallback, useMemo, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  Alert,
+  Modal,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Colors } from "@/constants/Colors";
-import { Spacing, Radius } from "@/constants/spacing";
+import { Radius } from "@/constants/spacing";
 import { Typography } from "@/constants/typography";
-import { Transaction } from "@/types/transaction";
-import { BudgetCategory } from "@/types/category";
-import { getTransactions } from "@/services/transactionStorage";
 import { useAppSettings } from "@/contexts/SettingsContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import {
-  getCategories,
-  addCategory,
-  updateCategory,
-  archiveCategory,
-  restoreCategory,
-} from "@/services/categoryStorage";
 import {
   getMonthlyBudgetPlan,
   saveMonthlyBudgetPlan,
 } from "@/services/budgetStorage";
+import {
+  addCategory,
+  archiveCategory,
+  getCategories,
+  restoreCategory,
+  updateCategory,
+} from "@/services/categoryStorage";
+import { getTransactions } from "@/services/transactionStorage";
+import { useTourSectionReady } from "@/tour/TourFlow";
+import { BudgetCategory } from "@/types/category";
+import { Transaction } from "@/types/transaction";
 
 const categoryIcons: Record<string, React.ComponentType<any>> = {
   utensils: Utensils,
@@ -147,6 +149,30 @@ export default function BudgetsScreen() {
   const [categoryIcon, setCategoryIcon] = useState("tag");
   const [categoryColor, setCategoryColor] = useState("#159B76");
   const [showArchived, setShowArchived] = useState(false);
+
+  const scrollRef = useRef<React.ElementRef<typeof ScrollView>>(null);
+  const monthSelectorTourTarget = useTourTarget("budgets-month-selector", {
+    scrollRef: scrollRef as any,
+    index: 0,
+  });
+  const overviewTourTarget = useTourTarget("budgets-overview", {
+    scrollRef: scrollRef as any,
+    index: 1,
+  });
+  const performanceTourTarget = useTourTarget("budgets-performance", {
+    scrollRef: scrollRef as any,
+    index: 2,
+  });
+  const categoriesTourTarget = useTourTarget("budgets-categories", {
+    scrollRef: scrollRef as any,
+    index: 3,
+  });
+  const allocationTourTarget = useTourTarget("budgets-allocation", {
+    scrollRef: scrollRef as any,
+    index: 4,
+  });
+
+  useTourSectionReady("budgets", !categoriesLoading);
 
   const monthKey = `${selectedDate.getFullYear()}-${String(
     selectedDate.getMonth() + 1,
@@ -501,13 +527,14 @@ export default function BudgetsScreen() {
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
 
       <ScrollView
+        ref={scrollRef}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
         {/* HEADER */}
         <View style={styles.header}>
           <View style={styles.headerText}>
-            <Text style={styles.brand}>ISUNA</Text>
+            <Text style={styles.brand}>FOCUS</Text>
             <Text style={styles.title}>Budgets</Text>
             <Text style={styles.subtitle}>Give every naira a purpose.</Text>
           </View>
@@ -522,7 +549,11 @@ export default function BudgetsScreen() {
         </View>
 
         {/* MONTH SELECTOR */}
-        <View style={styles.monthSelector}>
+        <View
+          ref={monthSelectorTourTarget as any}
+          collapsable={false}
+          style={styles.monthSelector}
+        >
           <Pressable
             onPress={() => changeMonth(-1)}
             style={styles.monthArrow}
@@ -553,7 +584,11 @@ export default function BudgetsScreen() {
         {/* MONTHLY BUDGET */}
         {hasMonthlyBudget ? (
           <>
-            <View style={styles.overview}>
+            <View
+              ref={overviewTourTarget as any}
+              collapsable={false}
+              style={styles.overview}
+            >
               <View style={styles.overviewTop}>
                 <View style={styles.overviewLabel}>
                   <View style={styles.overviewIcon}>
@@ -597,7 +632,11 @@ export default function BudgetsScreen() {
             </View>
 
             {/* SPENDING PROGRESS */}
-            <View style={styles.performanceCard}>
+            <View
+              ref={performanceTourTarget as any}
+              collapsable={false}
+              style={styles.performanceCard}
+            >
               <View style={styles.performanceHeader}>
                 <View>
                   <Text style={styles.sectionEyebrow}>YOUR SPENDING</Text>
@@ -676,7 +715,11 @@ export default function BudgetsScreen() {
             </View>
           </>
         ) : (
-          <View style={styles.setupCard}>
+          <View
+            ref={overviewTourTarget as any}
+            collapsable={false}
+            style={styles.setupCard}
+          >
             <View style={styles.setupIcon}>
               <Wallet size={24} color={theme.primary} />
             </View>
@@ -698,9 +741,27 @@ export default function BudgetsScreen() {
           </View>
         )}
 
+        {!hasMonthlyBudget && (
+          <View
+            ref={performanceTourTarget as any}
+            collapsable={false}
+            style={styles.performanceCard}
+          >
+            <Text style={styles.sectionEyebrow}>SPENDING PROGRESS</Text>
+            <Text style={styles.sectionTitle}>Budget performance</Text>
+            <Text style={[styles.performanceMessage, { marginTop: 10 }]}>
+              Set a monthly budget to track your spending performance here.
+            </Text>
+          </View>
+        )}
+
         {/* CATEGORY ALLOCATIONS */}
         <View style={styles.categoriesSection}>
-          <View style={styles.sectionHeader}>
+          <View
+            ref={categoriesTourTarget as any}
+            collapsable={false}
+            style={styles.sectionHeader}
+          >
             <View>
               <Text style={styles.sectionEyebrow}>PLAN YOUR SPENDING</Text>
               <Text style={styles.sectionTitle}>Budget categories</Text>
@@ -827,28 +888,34 @@ export default function BudgetsScreen() {
         </View>
 
         {/* ALLOCATION SUMMARY */}
-        {hasMonthlyBudget && (
-          <View style={styles.allocationSummary}>
-            <View style={styles.summaryIcon}>
-              <TrendingUp size={19} color={theme.primary} />
-            </View>
+        <View
+          ref={allocationTourTarget as any}
+          collapsable={false}
+          style={styles.allocationSummary}
+        >
+          <View style={styles.summaryIcon}>
+            <TrendingUp size={19} color={theme.primary} />
+          </View>
 
-            <View style={styles.summaryContent}>
-              <Text style={styles.summaryTitle}>Allocation overview</Text>
-              <Text style={styles.summaryDescription}>
-                {totalAllocated > monthlyBudget
+          <View style={styles.summaryContent}>
+            <Text style={styles.summaryTitle}>Allocation overview</Text>
+            <Text style={styles.summaryDescription}>
+              {hasMonthlyBudget
+                ? totalAllocated > monthlyBudget
                   ? `${formatMoney(totalAllocated - monthlyBudget)} more allocated than your monthly budget.`
-                  : `${formatMoney(monthlyBudget - totalAllocated)} is yet to be allocated.`}
-              </Text>
-            </View>
+                  : `${formatMoney(monthlyBudget - totalAllocated)} is yet to be allocated.`
+                : "Set a monthly budget to see how your category allocations are distributed."}
+            </Text>
+          </View>
 
+          {hasMonthlyBudget && (
             <Text style={styles.summaryPercentage}>
               {monthlyBudget > 0
                 ? `${Math.round((totalAllocated / monthlyBudget) * 100)}%`
                 : "0%"}
             </Text>
-          </View>
-        )}
+          )}
+        </View>
 
         {hasMonthlyBudget && (
           <Pressable style={styles.secondaryAction} onPress={openBudgetModal}>

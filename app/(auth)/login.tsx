@@ -1,22 +1,22 @@
-import React, { useMemo, useState } from "react";
+import { router } from "expo-router";
+import { ArrowRight, Check } from "lucide-react-native";
+import { useMemo, useState } from "react";
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Pressable,
+  ActivityIndicator,
   Alert,
   KeyboardAvoidingView,
   Platform,
-  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
-import { ArrowRight, Check } from "lucide-react-native";
 
-import { useAppTheme } from "@/contexts/ThemeContext";
-import { Colors } from "@/constants/Colors";
 import AuthInput from "@/components/auth/AuthInput";
+import { Colors } from "@/constants/Colors";
+import { useAppTheme } from "@/contexts/ThemeContext";
 import { loginUser } from "@/services/authService";
 
 import AuthIllustration from "@/assets/brand/budgit_login_illustration_organised_spending.svg";
@@ -63,7 +63,7 @@ export default function LoginScreen() {
 
   const handleDemoAccount = () => {
     Alert.alert(
-      "Explore ISUNA",
+      "Explore FOCUS",
       "The demo account is not available in offline mode yet. Create your own local account to explore all the features.",
     );
   };
@@ -71,7 +71,7 @@ export default function LoginScreen() {
   const handleForgotPassword = () => {
     Alert.alert(
       "Password recovery",
-      "Your account is stored securely on this device. Online password recovery will become available when ISUNA's backend authentication is connected. For now, please remember your password.",
+      "Your account is stored securely on this device. Online password recovery will become available when FOCUS's backend authentication is connected. For now, please remember your password.",
     );
   };
 
@@ -91,7 +91,7 @@ export default function LoginScreen() {
           {/* BRAND HEADER */}
           <View style={styles.header}>
             <View style={styles.wordmarkContainer}>
-              <Text style={styles.wordmark}>ISUNA</Text>
+              <Text style={styles.wordmark}>FOCUS</Text>
               <View style={styles.wordmarkDot} />
             </View>
           </View>
@@ -129,10 +129,10 @@ export default function LoginScreen() {
             onPress={handleDemoAccount}
           >
             <View style={styles.demoCardContent}>
-              <Text style={styles.demoTitle}>New to ISUNA?</Text>
+              <Text style={styles.demoTitle}>New to FOCUS?</Text>
 
               <Text style={styles.demoDescription}>
-                Create your own account to start exploring ISUNA. Your account
+                Create your own account to start exploring FOCUS. Your account
                 works offline and stays on this device.
               </Text>
             </View>
@@ -195,7 +195,7 @@ export default function LoginScreen() {
                 <ActivityIndicator color="#FFFFFF" />
               ) : (
                 <>
-                  <Text style={styles.primaryButtonText}>Sign in to ISUNA</Text>
+                  <Text style={styles.primaryButtonText}>Sign in to FOCUS</Text>
                   <ArrowRight size={19} color="#FFFFFF" />
                 </>
               )}
@@ -204,7 +204,7 @@ export default function LoginScreen() {
 
           {/* SIGNUP FOOTER */}
           <View style={styles.footer}>
-            <Text style={styles.footerText}>New to ISUNA?</Text>
+            <Text style={styles.footerText}>New to FOCUS?</Text>
 
             <Pressable onPress={() => router.push("/(auth)/signup")}>
               <Text style={styles.footerLink}>Create an account</Text>

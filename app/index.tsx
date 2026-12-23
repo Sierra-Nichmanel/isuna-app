@@ -113,7 +113,7 @@ export default function SplashScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.background }]}>
       <View style={styles.centerContent}>
-        {/* ISUNA app icon */}
+        {/* FOCUS app icon */}
         <Animated.View
           style={[
             styles.logoContainer,
@@ -138,7 +138,7 @@ export default function SplashScreen() {
           }}
         >
           <View style={styles.wordmarkContainer}>
-            <Text style={[styles.wordmark, { color: theme.text }]}>ISUNA</Text>
+            <Text style={[styles.wordmark, { color: theme.text }]}>FOCUS</Text>
 
             <View
               style={[styles.wordmarkDot, { backgroundColor: theme.primary }]}

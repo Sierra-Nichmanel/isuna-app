@@ -1,3 +1,4 @@
+
 import { Tabs } from "expo-router";
 import { View, StyleSheet } from "react-native";
 
@@ -10,18 +11,17 @@ import {
 } from "lucide-react-native";
 
 import { useAppTheme } from "@/contexts/ThemeContext";
+import { AppTourProvider } from "@/tour/TourFlow";
 
-export default function TabLayout() {
+function TabNavigator() {
   const { theme } = useAppTheme();
 
   return (
     <Tabs
       screenOptions={({ route }) => ({
         headerShown: false,
-
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: theme.textTertiary,
-
         tabBarStyle: {
           backgroundColor: theme.tabBackground,
           height: 82,
@@ -29,15 +29,14 @@ export default function TabLayout() {
           paddingBottom: 12,
           borderTopWidth: 1,
           borderTopColor: theme.border,
-          elevation: 0,
+          elevation: 1000,
+          zIndex: 1000,
         },
-
         tabBarLabelStyle: {
           fontFamily: "PlusJakartaSans_600SemiBold",
           fontSize: 10,
           marginTop: 4,
         },
-
         tabBarIcon: ({ color, focused }) => {
           const iconSize = 22;
           const strokeWidth = focused ? 2.4 : 1.8;
@@ -64,7 +63,11 @@ export default function TabLayout() {
             case "add":
               return (
                 <View style={styles.addButton}>
-                  <Plus size={32} color="#FFFFFF" strokeWidth={2.5} />
+                  <Plus
+                    size={32}
+                    color="#FFFFFF"
+                    strokeWidth={2.5}
+                  />
                 </View>
               );
 
@@ -101,19 +104,22 @@ export default function TabLayout() {
   );
 }
 
+export default function TabLayout() {
+  return (
+    <AppTourProvider>
+      <TabNavigator />
+    </AppTourProvider>
+  );
+}
+
 const styles = StyleSheet.create({
   addButton: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: "#159B76",
-    justifyContent: "center",
+    width: 48,
+    height: 48,
+    borderRadius: 16,
+    backgroundColor: "#35BD91",
     alignItems: "center",
-    marginTop: -13,
-    elevation: 4,
-    shadowColor: "#159B76",
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 5,
+    justifyContent: "center",
+    marginTop: -15,
   },
 });

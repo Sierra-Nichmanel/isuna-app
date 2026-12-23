@@ -1,4 +1,5 @@
-import React, { useState, useMemo, useEffect } from "react";
+
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import {
   View,
   Text,
@@ -33,6 +34,8 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { Colors } from "@/constants/Colors";
 import { getCategories } from "../../services/categoryStorage";
 import { BudgetCategory } from "../../types/category";
+import { useTourTarget } from "guideway";
+import { useTourSectionReady } from "@/tour/TourFlow";
 
 const incomeCategories = ["Salary", "Business", "Freelance", "Gifts", "Other"];
 
@@ -55,6 +58,38 @@ export default function AddTransactionScreen() {
 
   const styles = useMemo(() => createStyles(theme), [theme]);
 
+  const scrollRef = useRef<any>(null);
+
+  const typeTarget = useTourTarget("add-type", {
+    scrollRef,
+    index: 0,
+  });
+
+  const amountTarget = useTourTarget("add-amount", {
+    scrollRef,
+    index: 1,
+  });
+
+  const categoryTarget = useTourTarget("add-category", {
+    scrollRef,
+    index: 2,
+  });
+
+  const dateTarget = useTourTarget("add-date", {
+    scrollRef,
+    index: 3,
+  });
+
+  const noteTarget = useTourTarget("add-note", {
+    scrollRef,
+    index: 4,
+  });
+
+  const saveTarget = useTourTarget("add-save", {
+    scrollRef,
+    index: 5,
+  });
+
   const [type, setType] = useState<TransactionType>("expense");
   const [amount, setAmount] = useState("");
   const [category, setCategory] = useState("");
@@ -71,6 +106,8 @@ export default function AddTransactionScreen() {
   const [dateModal, setDateModal] = useState(false);
   const [dateDraft, setDateDraft] = useState(new Date());
   const [saving, setSaving] = useState(false);
+
+  useTourSectionReady("add", !categoriesLoading);
 
   // Load budget categories when the Add Transaction screen opens.
   useEffect(() => {
@@ -214,6 +251,7 @@ export default function AddTransactionScreen() {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={styles.container}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
@@ -230,7 +268,11 @@ export default function AddTransactionScreen() {
           </View>
 
           {/* Transaction type */}
-          <View style={styles.typeSwitcher}>
+          <View
+            ref={typeTarget as any}
+            collapsable={false}
+            style={styles.typeSwitcher}
+          >
             <Pressable
               style={[
                 styles.typeOption,
@@ -275,7 +317,11 @@ export default function AddTransactionScreen() {
           </View>
 
           {/* Amount */}
-          <View style={styles.amountSection}>
+          <View
+            ref={amountTarget as any}
+            collapsable={false}
+            style={styles.amountSection}
+          >
             <Text style={styles.fieldLabel}>TRANSACTION AMOUNT</Text>
 
             <View style={styles.amountInputContainer}>
@@ -297,7 +343,11 @@ export default function AddTransactionScreen() {
           </View>
 
           {/* Category */}
-          <View style={styles.fieldSection}>
+          <View
+            ref={categoryTarget as any}
+            collapsable={false}
+            style={styles.fieldSection}
+          >
             <Text style={styles.fieldLabel}>CATEGORY</Text>
 
             <Pressable
@@ -319,7 +369,11 @@ export default function AddTransactionScreen() {
           </View>
 
           {/* Date */}
-          <View style={styles.fieldSection}>
+          <View
+            ref={dateTarget as any}
+            collapsable={false}
+            style={styles.fieldSection}
+          >
             <Text style={styles.fieldLabel}>DATE</Text>
 
             <Pressable style={styles.selectField} onPress={openDatePicker}>
@@ -339,7 +393,11 @@ export default function AddTransactionScreen() {
           </View>
 
           {/* Note */}
-          <View style={styles.fieldSection}>
+          <View
+            ref={noteTarget as any}
+            collapsable={false}
+            style={styles.fieldSection}
+          >
             <Text style={styles.fieldLabel}>NOTE (OPTIONAL)</Text>
 
             <View style={[styles.selectField, styles.noteField]}>
@@ -390,20 +448,22 @@ export default function AddTransactionScreen() {
           )}
 
           {/* Save */}
-          <Pressable
-            style={[styles.saveButton, saving && styles.saveButtonDisabled]}
-            onPress={handleSave}
-            disabled={saving}
-          >
-            {saving ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <>
-                <Check size={19} color="#FFFFFF" />
-                <Text style={styles.saveButtonText}>Save transaction</Text>
-              </>
-            )}
-          </Pressable>
+          <View ref={saveTarget as any} collapsable={false}>
+            <Pressable
+              style={[styles.saveButton, saving && styles.saveButtonDisabled]}
+              onPress={handleSave}
+              disabled={saving}
+            >
+              {saving ? (
+                <ActivityIndicator color="#FFFFFF" />
+              ) : (
+                <>
+                  <Check size={19} color="#FFFFFF" />
+                  <Text style={styles.saveButtonText}>Save transaction</Text>
+                </>
+              )}
+            </Pressable>
+          </View>
 
           <Text style={styles.footerText}>
             Your records are saved on this device.

@@ -1,17 +1,19 @@
+
 {
   "expo": {
-    "name": "ISUNA",
+    "name": "FOCUS",
     "slug": "isuna",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "isuna",
+    "scheme": "focus",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mikhail11.focus"
     },
     "android": {
-      "package": "com.mikhail11.isuna",
+      "package": "com.mikhail11.focus",
       "adaptiveIcon": {
         "backgroundColor": "#101C19",
         "foregroundImage": "./assets/images/icon.png",

@@ -97,7 +97,7 @@ export default function SignupScreen() {
 
       Alert.alert(
         "Account created!",
-        "Your ISUNA account has been created successfully. You can now sign in.",
+        "Your FOCUS account has been created successfully. You can now sign in.",
         [
           {
             text: "Continue to sign in",
@@ -132,7 +132,7 @@ export default function SignupScreen() {
         >
           <View style={styles.header}>
             <View style={styles.wordmarkContainer}>
-              <Text style={styles.wordmark}>ISUNA</Text>
+              <Text style={styles.wordmark}>FOCUS</Text>
               <View style={styles.wordmarkDot} />
             </View>
 
@@ -329,7 +329,7 @@ export default function SignupScreen() {
               </View>
 
               <Text style={styles.termsText}>
-                I agree to the ISUNA terms of service and privacy policy.
+                I agree to the FOCUS terms of service and privacy policy.
               </Text>
             </Pressable>
 

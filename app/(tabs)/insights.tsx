@@ -1,39 +1,39 @@
-import React, { useCallback, useMemo, useState } from "react";
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  ActivityIndicator,
-  Pressable,
-} from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect } from "expo-router";
 import {
   ArrowDownLeft,
-  ArrowUpRight,
-  ArrowUpRight as ArrowUp,
   ArrowDownRight,
-  CalendarDays,
-  TrendingUp,
-  TrendingDown,
-  Wallet,
-  Sparkles,
+  ArrowUpRight as ArrowUp,
+  ArrowUpRight,
   ChartNoAxesColumnIncreasing,
   ReceiptText,
-  ChevronRight,
+  Sparkles,
   Target,
+  TrendingDown,
+  TrendingUp,
+  Wallet,
 } from "lucide-react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Transaction } from "@/types/transaction";
-import { BudgetCategory } from "@/types/category";
-import { getTransactions } from "@/services/transactionStorage";
-import { getCategories } from "@/services/categoryStorage";
+import { useTourSectionReady } from "@/tour/TourFlow";
+import { useTourTarget } from "guideway";
+
+import { Colors } from "@/constants/Colors";
+import { Typography } from "@/constants/typography";
 import { useAppSettings } from "@/contexts/SettingsContext";
 import { useAppTheme } from "@/contexts/ThemeContext";
-import { Colors } from "@/constants/Colors";
-import { Spacing, Radius } from "@/constants/spacing";
-import { Typography } from "@/constants/typography";
+import { getCategories } from "@/services/categoryStorage";
+import { getTransactions } from "@/services/transactionStorage";
+import { BudgetCategory } from "@/types/category";
+import { Transaction } from "@/types/transaction";
 
 type Period = "monthly" | "weekly";
 
@@ -121,6 +121,44 @@ export default function InsightsScreen() {
   const [period, setPeriod] = useState<Period>("monthly");
   const [loading, setLoading] = useState(true);
 
+  // Guided tour targets
+  const scrollRef = useRef<any>(null);
+
+  const periodTarget = useTourTarget("insights-period", {
+    scrollRef,
+    index: 0,
+  });
+
+  const overviewTarget = useTourTarget("insights-overview", {
+    scrollRef,
+    index: 1,
+  });
+
+  const trendTarget = useTourTarget("insights-trend", {
+    scrollRef,
+    index: 2,
+  });
+
+  const cashflowTarget = useTourTarget("insights-cashflow", {
+    scrollRef,
+    index: 3,
+  });
+
+  const recommendationsTarget = useTourTarget("insights-recommendations", {
+    scrollRef,
+    index: 4,
+  });
+
+  const categoriesTarget = useTourTarget("insights-categories", {
+    scrollRef,
+    index: 5,
+  });
+
+  const activityTarget = useTourTarget("insights-activity", {
+    scrollRef,
+    index: 6,
+  });
+
   const now = new Date();
 
   useFocusEffect(
@@ -152,6 +190,8 @@ export default function InsightsScreen() {
       };
     }, []),
   );
+
+  useTourSectionReady("insights", !loading);
 
   const formatShortMoney = useCallback(
     (amount: number) => {
@@ -450,6 +490,7 @@ export default function InsightsScreen() {
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView
+        ref={scrollRef as any}
         contentContainerStyle={styles.container}
         showsVerticalScrollIndicator={false}
       >
@@ -469,7 +510,11 @@ export default function InsightsScreen() {
         </View>
 
         {/* Period selector */}
-        <View style={styles.periodTabs}>
+        <View
+          ref={periodTarget as any}
+          collapsable={false}
+          style={styles.periodTabs}
+        >
           <Pressable
             onPress={() => setPeriod("monthly")}
             style={[
@@ -507,7 +552,11 @@ export default function InsightsScreen() {
 
         {/* Spending overview */}
         <View style={styles.spendingCard}>
-          <View style={styles.spendingCardTop}>
+          <View
+            ref={overviewTarget as any}
+            collapsable={false}
+            style={styles.spendingCardTop}
+          >
             <View>
               <Text style={styles.cardEyebrow}>TOTAL SPENDING</Text>
               <Text style={styles.periodLabel}>{periodDates.range}</Text>
@@ -594,7 +643,11 @@ export default function InsightsScreen() {
         </View>
 
         <View style={styles.card}>
-          <View style={styles.trendHeader}>
+          <View
+            ref={trendTarget as any}
+            collapsable={false}
+            style={styles.trendHeader}
+          >
             <View>
               <Text style={styles.cardEyebrowMuted}>SIX-MONTH TOTAL</Text>
               <Text style={styles.trendTotal}>
@@ -679,7 +732,11 @@ export default function InsightsScreen() {
         </View>
 
         {/* Positive cash flow */}
-        <View style={styles.streakCard}>
+        <View
+          ref={cashflowTarget as any}
+          collapsable={false}
+          style={styles.streakCard}
+        >
           <View style={styles.streakIcon}>
             <Target size={20} color={theme.primary} />
           </View>
@@ -701,7 +758,7 @@ export default function InsightsScreen() {
           </View>
         </View>
 
-        {/* ISUNA recommendation */}
+        {/* FOCUS recommendation */}
         <View style={styles.sectionHeading}>
           <View>
             <Text style={styles.sectionTitle}>A little perspective</Text>
@@ -712,12 +769,16 @@ export default function InsightsScreen() {
         </View>
 
         <View style={styles.aiCard}>
-          <View style={styles.aiHeader}>
+          <View
+            ref={recommendationsTarget as any}
+            collapsable={false}
+            style={styles.aiHeader}
+          >
             <View style={styles.aiIcon}>
               <Sparkles size={17} color={theme.primary} />
             </View>
 
-            <Text style={styles.aiBrand}>ISUNA INSIGHTS</Text>
+            <Text style={styles.aiBrand}>FOCUS INSIGHTS</Text>
 
             <View style={styles.aiTag}>
               <Text style={styles.aiTagText}>{recommendation.tag}</Text>
@@ -729,7 +790,11 @@ export default function InsightsScreen() {
         </View>
 
         {/* Category analysis */}
-        <View style={styles.sectionHeading}>
+        <View
+          ref={categoriesTarget as any}
+          collapsable={false}
+          style={styles.sectionHeading}
+        >
           <View>
             <Text style={styles.sectionTitle}>Category analysis</Text>
             <Text style={styles.sectionCaption}>Where your money is going</Text>
@@ -800,7 +865,11 @@ export default function InsightsScreen() {
         </View>
 
         {/* Recent activity */}
-        <View style={styles.sectionHeading}>
+        <View
+          ref={activityTarget as any}
+          collapsable={false}
+          style={styles.sectionHeading}
+        >
           <View>
             <Text style={styles.sectionTitle}>Recent activity</Text>
             <Text style={styles.sectionCaption}>{periodDates.label}</Text>
@@ -868,7 +937,7 @@ export default function InsightsScreen() {
         <View style={styles.footer}>
           <Text style={styles.footerText}>
             Your insights are calculated from the transactions you've recorded
-            in ISUNA.
+            in FOCUS.
           </Text>
         </View>
       </ScrollView>
